@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seven Star Travels - Management Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f0f2f5; }
+        .container { max-width: 1050px; margin: 0 auto; }
+        .header { background: #1a2a3a; color: #ffffff; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 25px; }
+        .header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+        .header p { margin: 5px 0 0; color: #ffc107; font-weight: bold; }
+        .card { background: white; padding: 22px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card-danger { border-left: 5px solid #dc3545; }
+        h2 { color: #1a2a3a; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 8px; font-size: 20px; }
+        input, select, button { padding: 10px; margin: 6px 0; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #1a2a3a; color: #ffc107; font-weight: bold; border: none; cursor: pointer; transition: 0.2s; }
+        button:hover { background-color: #2c3e50; }
+        .btn-danger { background-color: #dc3545; color: white; }
+        .btn-danger:hover { background-color: #bd2130; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background-color: #e9ecef; color: #333; }
+        .settle-btn { background-color: #28a745; color: white; padding: 6px 12px; width: auto; font-weight: normal; }
+        .settle-btn:hover { background-color: #218838; }
+        #customerInfo { margin-top: 12px; padding: 10px; background-color: #e8f4fd; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SEVEN STAR TRAVELS</h1>
+            <p>Operations & Staff Portal</p>
+        </div>
+
+        <!-- 1. Customer Lookup & Registration -->
+        <div class="card">
+            <h2>1. Customer Lookup & Registration (Add/Search)</h2>
+            <input type="text" id="phone" placeholder="Enter Phone Number">
+            <input type="text" id="firstName" placeholder="First Name">
+            <input type="text" id="lastName" placeholder="Last Name">
+            <input type="text" id="email" placeholder="Email Address (Optional)">
+            <input type="text" id="passport" placeholder="Passport Number (Optional)">
+            <button onclick="handleCustomer()">Search / Save Customer</button>
+            <div id="customerInfo"></div>
+        </div>
+
+        <!-- 2. Delete Customer Record -->
+        <div class="card card-danger">
+            <h2 style="color: #dc3545;">2. Delete Customer Record</h2>
+            <input type="number" id="deleteCustomerId" placeholder="Enter Customer ID to Delete">
+            <button onclick="deleteCustomer()" class="btn-danger">Delete Customer & History</button>
+        </div>
+
+        <!-- 3. Record Sale / Booking -->
+        <div class="card">
+            <h2>3. Book New Service</h2>
+            <input type="number" id="bookingCustomerId" placeholder="Enter Customer ID">
+            <select id="serviceType">
+                <option value="1">Domestic Flight</option>
+                <option value="2">International Flight</option>
+                <option value="3">Visa Application & Punching</option>
+                <option value="4">Umrah / Hajj Package</option>
+                <option value="5">Passport Inquiry / Form</option>
+            </select>
+            <input type="number" id="amountPaid" placeholder="Amount Paid (₹)">
+            <input type="date" id="bookingDate">
+            <button onclick="addBooking()">Save Booking</button>
+        </div>
+
+        <!-- 4. Record Pending Task -->
+        <div class="card">
+            <h2>4. Log Pending Work / Inquiry</h2>
+            <input type="number" id="taskCustomerId" placeholder="Enter Customer ID">
+            <input type="text" id="taskTitle" placeholder="Work Details (e.g. Visa sent for punching, Passport form submitted)">
+            <button onclick="addPendingTask()">Log Task</button>
+        </div>
+
+        <!-- 5. Active Pending Work Table -->
+        <div class="card">
+            <h2>5. Outstanding Pending Tasks</h2>
+            <button onclick="loadPendingTasks()">Refresh Active Tasks</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Task Details</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="pendingTasksTable"></tbody>
+            </table>
+        </div>
+
+        <!-- 6. Analytics -->
+        <div class="card">
+            <h2>6. Current Month Sales Report</h2>
+            <button onclick="loadMonthlySales()">Generate Sales Report</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service Category</th>
+                        <th>Total Bookings</th>
+                        <th>Total Revenue (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="monthlySalesTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
